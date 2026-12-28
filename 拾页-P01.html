@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾页 P·01 — 随身听读机</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;color:#242623;--mint:#79f6be;--warm:#ff7237}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background-color:#e8e6df;background-image:radial-gradient(#8c877d44 .85px, transparent 1px),radial-gradient(ellipse at 47% 35%,#f8f6ee,transparent 73%);background-size:17px 17px,100% 100%}
+button{cursor:pointer;font:inherit;color:inherit;border:0;background:none;padding:0;touch-action:manipulation}button:focus-visible{outline:3px solid #c96a34;outline-offset:4px}
+header{display:flex;align-items:center;gap:12px;padding:16px clamp(14px,4vw,60px);border-bottom:1px solid #302c2328;background:#eeeae1dc}
+header b{font-size:21px;letter-spacing:.06em}header span{font-size:13px;border-left:1px solid #aaa69d;padding-left:15px;color:#565650}
+.logo{width:32px;height:23px;background:linear-gradient(90deg,#222 25%,transparent 25% 36%,#222 36% 61%,transparent 61% 72%,#ef632b 72%);transform:skew(-21deg);margin:0 3px}
+.actions{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:13px}
+#import{background:#262927;color:white;border-radius:6px;padding:10px 16px;font-weight:bold;box-shadow:0 2px 0 #0001}
+main{flex:1;display:grid;place-items:center;padding:32px 12px 25px}
+.wrap{width:min(94vw,590px,calc(100dvh - 181px));min-width:min(94vw,380px);container-type:inline-size}
+.device{user-select:none;-webkit-user-select:none;position:relative;border-radius:5cqw;background:linear-gradient(120deg,#494d4c 4%,#343a38 44%,#282b29 88%);border:1px solid #191c1a;padding:0 6cqw 3.8cqw;box-shadow:inset 0 2px 1px #ffffff4d,inset 2px 0 2px #ffffff2a,inset -2px -3px 4px #090a09,0 1cqw #141715,0 1.25cqw #090a09,0 2.3cqw 2cqw -1cqw #262514ad,1cqw 4cqw 5cqw -1.6cqw #30291e72}
+.top{display:flex;align-items:flex-end;height:6cqw;margin:0 9cqw -1cqw;gap:2cqw}
+.top button{background:linear-gradient(#545752,#353835 24%,#1b1b19 90%);width:13cqw;border-radius:1.7cqw 1.7cqw 0 0;color:white;height:6cqw;box-shadow:0 -1px #161712,inset 1px 1px 1px #ffffff60;font:bold 3.6cqw monospace;padding-bottom:.7cqw}
+.top button:last-child{margin-left:auto;color:#ff9154}
+.top button.down{transform:translateY(.7cqw)}
+.screw{width:2.4cqw;height:2.4cqw;position:absolute;background:linear-gradient(125deg,#191b1b,#606460 44%,#282b29);border-radius:50%;border:.24cqw solid #161615;box-shadow:0 1px #ffffff38;left:2.45cqw;top:2.6cqw;transform:rotate(35deg)}
+.screw:before{content:"";position:absolute;top:43%;left:10%;right:10%;height:16%;background:#141612}
+.screw.r{right:2.45cqw;left:auto;transform:rotate(-59deg)}.screw.b{bottom:2.75cqw;top:auto;transform:rotate(-36deg)}.screw.b.r{transform:rotate(27deg)}
+.face{display:flex;align-items:center;gap:1.5cqw;height:8cqw;padding:0 1.1cqw;color:#eeeae0}
+.face b{font-size:3.2cqw;letter-spacing:.14em}.face i{width:5.5cqw;height:3cqw;background:repeating-linear-gradient(115deg,#ef7238 0 1cqw,transparent 1cqw 1.6cqw)}
+.face span{color:#c7c8bf;font:600 2.1cqw monospace;letter-spacing:.12em}.face small{margin-left:auto;color:#cccec7;font:2cqw monospace;letter-spacing:.08em}
+.case{border-radius:2.1cqw;background:#0d100f;padding:2.9cqw;box-shadow:inset 0 .55cqw 1cqw #000,0 .28cqw .2cqw #ffffff4d,0 -.24cqw .2cqw #080908;border:.19cqw solid #121413}
+#screen{display:block;width:100%;aspect-ratio:3/2;background:#050807;outline:none;transition:filter .15s}
+.keys{display:flex;justify-content:space-between;gap:2cqw;margin:4.2cqw 1.1cqw 0}
+.keys button{flex:1;position:relative;background:linear-gradient(#494c48,#333633);color:#ecebe5;height:11cqw;border-radius:1.9cqw;box-shadow:inset .18cqw .23cqw .25cqw #fff3,0 .9cqw .2cqw #101210,0 .4cqw 0 .7cqw #181918,0 .82cqw 0 .65cqw #ffffff1a;font:bold 4.3cqw Arial;display:grid;place-items:center}
+.keys button:nth-child(3){background:linear-gradient(#ff8959,#f56828);color:#221e1c}
+.keys .down{transform:translateY(.55cqw);box-shadow:inset 0 .28cqw .7cqw #0003,0 .35cqw .1cqw #101210,0 0 0 .65cqw #181918}
+.keys svg{width:6cqw;height:6cqw;fill:currentColor}
+.legend{display:flex;font:500 2.35cqw "Microsoft YaHei",sans-serif;letter-spacing:.08em;color:#e0ded2;margin:2.5cqw 1.1cqw 0;gap:2cqw}.legend span{flex:1;text-align:center}
+#tips{margin:5.8cqw 0 0;text-align:center;font-size:clamp(12px,2.65cqw,16px);line-height:1.8;color:#47493f}
+footer{display:flex;align-items:center;justify-content:space-between;padding:14px 4vw 18px;color:#5d5d53;font-size:12px;gap:12px}
+#source{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#source:before{content:"";display:inline-block;width:7px;height:7px;background:#d76529;border-radius:50%;margin:0 8px 1px 0}
+footer button{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+dialog{background:#faf9f4;border:1px solid #c4c2b8;border-radius:15px;max-width:min(500px,94vw);padding:24px;color:#272924;line-height:1.75;font-size:14px}
+dialog::backdrop{background:#10171188}dialog h2{margin:0 0 8px;font-size:21px}dialog p{margin:9px 0}dialog button{background:#272b27;color:white;padding:7px 22px;border-radius:5px;float:right}dialog hr{border:0;border-top:1px solid #ddd}
+@media(max-width:560px){header span{display:none}.actions{gap:12px}header{gap:7px}header b{font-size:18px}#import{padding:9px 11px}footer{font-size:11px;flex-wrap:wrap}}
+</style>
+<header><i class="logo"></i><b>拾页</b><span>随身听读机　/　交互原型</span><div class="actions"><button id="help">操作说明</button><button id="import">＋ 载入文件夹</button></div></header>
+<main><div class="wrap">
+<div class="top"><button data-key="minus" aria-label="音量减">−</button><button data-key="plus" aria-label="音量加">+</button><button data-key="power" aria-label="电源">⏻</button></div>
+<section class="device">
+<i class="screw"></i><i class="screw r"></i><i class="screw b"></i><i class="screw b r"></i>
+<div class="face"><i></i><b>拾页</b><span>P–01</span><small>STEREO　/　TXT</small></div>
+<div class="case"><canvas id="screen" width="960" height="640" role="img" aria-label="播放器屏幕"></canvas></div>
+<div class="keys">
+<button data-key="back" aria-label="返回"><svg viewBox="0 0 32 32"><path d="M4 13L14 4V11H21A9 9 0 0 1 21 29H12V25H21A5 5 0 0 0 21 15H14V22Z"/></svg></button>
+<button data-key="prev" aria-label="上一项"><svg viewBox="0 0 32 32"><path d="M5 7H9V25H5ZM9 16L26 6V26Z"/></svg></button>
+<button data-key="ok" aria-label="确认"><svg viewBox="0 0 32 32"><path d="M2 5L16 16L2 27ZM18 7H22V25H18ZM25 7H29V25H25Z"/></svg></button>
+<button data-key="next" aria-label="下一项"><svg viewBox="0 0 32 32"><path d="M27 7H23V25H27ZM23 16L6 6V26Z"/></svg></button>
+</div><div class="legend"><span>返回</span><span>上一项</span><span>确认</span><span>下一项</span></div>
+</section><div id="tips"></div></div></main>
+<footer><span id="source"></span><button id="demo">切回演示库</button></footer>
+<dialog id="guide"><h2>七个按键，一边听一边读</h2>
+<p>点击机身按钮，或按键盘 ← → 选择，Enter 确认，Esc 返回。长按返回直达主页。屏幕按非触摸屏设计。</p>
+<p><b>音乐</b>　确认播放或暂停，长按确认收藏，长按方向键快进或快退。返回可选文件夹、收藏和播放模式。</p>
+<p><b>阅读</b>　方向键翻页，按确认选「跳到指定页」，左右调页码，长按加速，再按确认跳转。长按确认切换全屏。长按返回后音乐仍可继续播放。</p>
+<p><b>电源</b>　短按息屏，息屏后单击看时间、双击唤醒，长按模拟关机或开机。键盘 P 为电源，↑ ↓ 调音量。</p><hr>
+<p>演示曲目仅模拟计时，无声音。载入自己的文件夹可播放 MP3、WAV，读取同名 LRC 和 TXT。文件留在本机，重开需重新选同一文件夹。进度和偏好保存在当前浏览器。</p>
+<p>电量、背光和电源行为为演示。蓝牙、RTC、充电及耳机检测等需实机接入。</p><button id="close">知道了</button></dialog>
+<input type="file" id="files" webkitdirectory multiple hidden><audio id="audio" preload="metadata"></audio>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), canvas=$('screen'), ctx=canvas.getContext('2d'), audio=$('audio');
+ctx.scale(2,2);
+const MINT='#7cf3bc', FG='#f1f4ec', MUT='#a2afa9', DIM='#32443b', BG='#080e0c', PAPER='#f4ead1', INK='#443123', ORANGE='#ff935b';
+const font='"Microsoft YaHei","PingFang SC",sans-serif', mono='Consolas,"Courier New",monospace';
+const defaults={mode:1,lyrics:true,vol:40,full:false,bookSize:1,space:1,brightness:2,font:1,battery:2,sleep:2,clock:0,charge:false,idle:3,low:1,resume:true};
+function read(k,fallback){try{return JSON.parse(localStorage.getItem('page01/'+k))??fallback}catch{return fallback}}
+let storeOK=true;
+function put(k,v){try{localStorage.setItem('page01/'+k,JSON.stringify(v))}catch{storeOK=false}}
+let pref={...defaults,...read('settings',{})}, mem={},lib='',songs=[],books=[],queue=[],song=null,book=null,raw='',starts=[],layout=null,page=0,words=[],jump=0;
+let view='home',home=0,menu=null,stack=[],power='on',clockEnd=0,notice='',noticeEnd=0,nowPlaying=false,pos=0,dur=0,url='',loadToken=0,textToken=0,stamp=0,timer=0,atEnd=0,manual=0;
+const modes=['顺序播放','文件夹循环','单曲循环','列表循环','随机播放'];
+const up=x=>String(x).padStart(2,'0'),time=s=>up(Math.floor(s/60))+':'+up(Math.floor(s%60));
+const name=p=>p.split('/').pop().replace(/\.[^.]+$/,'');
+const dir=p=>p.includes('/')?p.slice(0,p.lastIndexOf('/')):'';
+const sort=new Intl.Collator('zh-CN',{numeric:true,sensitivity:'base'});
+const cap=(x,a,b)=>Math.max(a,Math.min(x,b));
+const tell=(s,ms=1600)=>{notice=s;noticeEnd=Date.now()+ms;paint()};
+const cycle=(k,n)=>{pref[k]=(pref[k]+1)%n;save()};
+const txt=(f)=>f.arrayBuffer().then(buf=>{let b=new Uint8Array(buf);if(b[0]===255&&b[1]===254)return new TextDecoder('utf-16le').decode(buf);if(b[0]===254&&b[1]===255)return new TextDecoder('utf-16be').decode(buf);try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{return new TextDecoder('gb18030').decode(buf)}});
+function save(){
+ if(!lib)return;
+ if(song){mem.last=song.path;mem.sec=pos}
+ if(book&&layout){mem.book=book.path;mem.places['@'+book.path]=layout.anchor}
+ put('settings',pref);put(lib,mem)
+}
+const sampleText=[
+ ['第一章　潮声','第一班车刚走，站台上只剩一把蓝色的伞。雨水沿着伞骨滴下来，落在旧木板上。','我提着包往海边走。那台自己装的随身听，正好放进外套左边的口袋。','沿海的小路铺着磨圆的石子。潮水退去，露出一道通向灯塔的窄堤。','我把音量拧小。耳机外面，能听见海浪一阵阵涌上来，又把细沙慢慢拖回去。'],
+ ['第二章　旧书店','杂货铺隔壁多了一家旧书店。窗台上压着一块玻璃，下面是几十张已经泛白的车票。','店主正在修一架收音机。他没有抬头，只把脚边的凳子往我这边推了推。','我随手拿起一本旅行笔记。书页间夹着一张小地图，红色的铅笔线一直通到港口。','翻到最后，纸上只有一行手写的小字。等海水退了，就从灯塔那边回来。'],
+ ['第三章　最后一班渡船','码头的钟慢了七分钟。等我赶到时，渡船才刚刚松开第一根缆绳。','对岸的窗户一扇接着一扇亮起来。有人在甲板上打开饭盒，热气里带着一点姜的香味。','我靠着栏杆读完了最后几页。合上书的时候，正好听见第一声汽笛。']
+].map(a=>a.join('\n　　')).join('\n\n');
+const demoSongs=[['沿海公路/01 林屿 - 海风来信.mp3',228],['沿海公路/02 林屿 - 蓝色站台.mp3',196],['沿海公路/10 朔 - 夜航.mp3',241],['山野/01 林森 - 松间.mp3',184],['山野/02 林森 - 回声.mp3',212]];
+function mount(id,tracks,texts,label){
+ save(); stopSource(); ++textToken;
+ lib=id;songs=tracks;books=texts;book=null;raw='';starts=[];layout=null;queue=[];song=null;pos=0;dur=0;timer=atEnd=0;
+ mem=read(lib,{favs:[],places:{},shelf:[]});
+ let old=songs.find(x=>x.path===mem.last);
+ if(old)selectSong(old,false,mem.sec);else if(lib==='demo')selectSong(songs[0],false,86);
+ $('source').textContent=label+'　·　'+songs.length+' 首音乐 / '+books.length+' 本书';
+ $('demo').hidden=id==='demo';home=0;power='on';lastAction=Date.now();goHome();save()
+}
+function demo(){mount('demo',demoSongs.map(([path,d])=>({path,d})),[{path:'随笔/海边小记.txt',text:sampleText},{path:'随笔/焊台旁.txt',text:'第一章　外壳\n　　小盒子的四颗螺丝来自四台不同的机器。最旧的那颗有一道浅浅的划痕。\n　　我把它留在电源键旁。这样，闭着眼也能找到开关。'}],'演示库 · 曲目静音')}
+function importFiles(files){
+ const arr=Array.from(files);if(!arr.length)return;
+ const paths=arr.map(f=>({file:f,path:(f.webkitRelativePath||f.name).replace(/^[^/]+\//,'')}));
+ paths.sort((a,b)=>sort.compare(a.path,b.path));
+ let lrc=new Map(paths.filter(a=>/\.lrc$/i.test(a.path)).map(a=>[a.path.slice(0,-4).toLowerCase(),a.file]));
+ let tracks=paths.filter(a=>/\.(mp3|wav)$/i.test(a.path)), texts=paths.filter(a=>/\.txt$/i.test(a.path));
+ if(!tracks.length&&!texts.length)return tell('未找到 MP3、WAV 或 TXT');
+ for(let a of tracks)a.lrc=lrc.get(a.path.slice(0,-4).toLowerCase());
+ let root=(arr[0].webkitRelativePath||'本地文件').split('/')[0];
+ mount('files:'+root,tracks,texts,root);tell('已载入 '+tracks.length+' 首 / '+texts.length+' 本')
+}
+function parseLrc(s){
+ let list=[],offset=Number((s.match(/\[offset:([+-]?\d+)\]/i)||[])[1]||0)/1000;
+ for(let l of s.split(/\r?\n/)){let str=l.replace(/\[[^\]]*\]/g,'').trim();
+ for(let m of l.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g))list.push([Number(m[1])*60+Number(m[2])+offset,str])}
+ return list.sort((a,b)=>a[0]-b[0])
+}
+function stopSource(){
+ loadToken++;nowPlaying=false;audio.pause();audio.onloadedmetadata=audio.onerror=null;
+ if(url){audio.removeAttribute('src');audio.load();URL.revokeObjectURL(url);url=''}
+}
+function selectSong(t,play=false,start=0,items=null){
+ stopSource();song=t;pos=start||0;dur=t.d||0;words=[];let token=loadToken;
+ queue=items||songs.filter(a=>dir(a.path)===dir(t.path));
+ if(t.file){
+  url=URL.createObjectURL(t.file);audio.src=url;
+  audio.onloadedmetadata=()=>{if(loadToken!==token)return;dur=Number.isFinite(audio.duration)?audio.duration:0;pos=cap(start||0,0,Math.max(dur-.01,0));if(pos)audio.currentTime=pos;paint()};
+  audio.onerror=()=>{if(token===loadToken){nowPlaying=false;tell('无法播放此音频')}};
+  if(t.lrc)txt(t.lrc).then(s=>{if(token===loadToken)words=parseLrc(s)}).catch(()=>{});
+ }else words=[[0,'演示曲目 · 无音频']];
+ if(play)playSong();save()
+}
+function playSong(){
+ if(!song)return;
+ if(dur&&pos>=dur-.02)seek(0);
+ nowPlaying=true;let token=loadToken;
+ if(song.file)audio.play().catch(()=>{if(token===loadToken&&nowPlaying){nowPlaying=false;tell('请按确认键重试播放')}})
+}
+function pause(){audio.pause();nowPlaying=false;save()}
+function seek(x){pos=cap(x,0,dur||0);if(song?.file&&audio.readyState)audio.currentTime=pos}
+function skip(step,auto=false){
+ if(!queue.length)return;
+ let i=queue.indexOf(song),n=queue.length,j=i+step;
+ if(auto&&(atEnd===1||(atEnd===2&&i===n-1))){atEnd=0;seek(0);shutdown();return}
+ if(auto&&pref.mode===0&&j>=n){pause();seek(0);save();return}
+ if(auto&&pref.mode===2)j=i;else if(pref.mode===4&&n>1)j=i+1+Math.floor(Math.random()*(n-1));
+ selectSong(queue[(j+n)%n],true,0,queue)
+}
+audio.onended=()=>{if(nowPlaying&&song?.file)skip(1,true)};
+function favorite(){
+ let p=song.path,i=mem.favs.indexOf(p);if(i<0)mem.favs.push(p);else mem.favs.splice(i,1);
+ save();tell(i<0?'已加入收藏':'已取消收藏')
+}
+// Keep only start offsets. A new file or font setting invalidates pending batches.
+function paginate(at=0){
+ const size=[18,21,25][pref.bookSize],line=size+[5,9,13][pref.space];
+ const job=layout={size,line,rows:Math.floor((pref.full?298:239)/line),widths:new Map(),
+  anchor:cap(at,0,Math.max(0,raw.length-1)),done:false,restoring:true,cache:null};
+ starts=[0];page=0;
+ function batch(){
+  if(layout!==job)return;
+  const deadline=performance.now()+6;
+  do{
+   const i=starts.length-1,next=wrapPage(starts[i]);
+   if(job.restoring&&next>job.anchor){page=i;job.restoring=false}
+   if(next>=raw.length){job.done=true;break}
+   starts.push(next)
+  }while(performance.now()<deadline);
+  if(!job.done)setTimeout(batch,8);
+ }
+ batch()
+}
+function wrapPage(start,lines=null){
+ const {size,rows,widths}=layout;
+ ctx.font=size+'px '+font;
+ let i=start;
+ for(let n=0;n<rows&&i<raw.length;n++){
+  let left=i,w=0;
+  while(i<raw.length&&raw[i]!=='\n'){
+   const code=raw.codePointAt(i);
+   let cw=widths.get(code);
+   if(cw===undefined){
+    cw=ctx.measureText(String.fromCodePoint(code)).width;
+    widths.set(code,cw)
+   }
+   if(w+cw>438&&i>left)break;
+   w+=cw;i+=code>65535?2:1
+  }
+  if(lines)lines.push(raw.slice(left,i));
+  if(raw[i]==='\n')i++
+ }
+ return i
+}
+function currentLines(){
+ if(layout.cache?.page!==page){
+  const lines=[];wrapPage(starts[page],lines);
+  layout.cache={page,lines}
+ }
+ return layout.cache.lines
+}
+function turnPage(target){
+ if(layout.restoring)return;
+ page=cap(target,0,starts.length-1);layout.anchor=starts[page];save()
+}
+async function openBook(b){
+ const token=++textToken;
+ try{
+ let data=b.file?await txt(b.file):b.text;
+ if(token!==textToken)return;if(!data.trim())return tell('这本书没有正文');
+ save();raw=data.replace(/\r\n?/g,'\n').trim();book=b;paginate(mem.places['@'+b.path]||0);
+ stack=[];view='reader';save();paint()
+ }catch{tell('文本无法读取')}
+}
+function reflow(){paginate(layout?.anchor||0);save()}
+function fullScreen(){pref.full=!pref.full;reflow();stack=[];view='reader';paint()}
+function goHome(){textToken++;save();view='home';stack=[];paint()}
+function show(title,items,idx=0,replace=false){
+ if(view==='menu'&&!replace)stack.push(menu);
+ menu={title,items,i:cap(idx,0,Math.max(0,items.length-1))};view='menu';paint()
+}
+const entry=(label,fn,value='')=>({label,fn,value});
+const opt=(label,key,values,extra=()=>{})=>entry(label,()=>{cycle(key,values.length);extra()},()=>values[pref[key]]);
+const toggle=(label,key)=>entry(label,()=>{pref[key]=!pref[key];save()},()=>pref[key]?'开启':'关闭');
+function back(){
+ textToken++;
+ if(['number','calendar','jump'].includes(view)){view='menu'}
+ else if(view==='menu'&&stack.length){menu=stack.pop();view='menu'}
+ else if(view==='play'){musicMenu()}
+ else if(view==='reader'){bookMenu()}
+ else if(view==='menu'&&menu.title==='阅读选项'){view='reader';stack=[]}
+ else goHome();paint()
+}
+function player(){if(!song)return tell('请先从文件夹选一首歌');view='play';stack=[];paint()}
+function listMedia(arr,isBook,title,flat=false){
+ if(!arr.length)return tell('这里暂时是空的');
+ function folder(base,top){
+ let dirs=new Map(),items=[];
+ for(let x of arr){
+ if(!x.path.startsWith(base))continue;
+ const tail=x.path.slice(base.length),p=tail.indexOf('/');
+ if(!flat&&p>=0){const d=tail.slice(0,p);dirs.set(d,(dirs.get(d)||0)+1)}
+ else if(flat||x.path.startsWith(base))items.push(x)
+ }
+ const entries=[...dirs].map(([d,n])=>entry(d,()=>folder(base+d+'/',false),String(n)+'  ›'));
+ const actual=flat?arr:items.filter(x=>x.path.startsWith(base));
+ for(let x of actual)entries.push(entry(name(x.path),()=>{if(isBook)openBook(x);else{selectSong(x,true,0,actual);player()}},isBook?'TXT':x.path.split('.').pop().toUpperCase()));
+ show(top?title:base.slice(0,-1).split('/').pop(),entries)
+ }
+ folder('',true)
+}
+function musicMenu(){
+ stack=[];view='play';show('音乐',[entry('正在播放',player,()=>song?'›':'—'),entry('文件夹',()=>listMedia(songs,false,'音乐文件夹'),'›'),entry('我的收藏',()=>listMedia(songs.filter(s=>mem.favs.includes(s.path)),false,'我的收藏',true),()=>String(songs.filter(s=>mem.favs.includes(s.path)).length)),entry('音乐设置',()=>show('音乐设置',[opt('播放模式','mode',modes),toggle('单行歌词','lyrics')]),'›')],song?0:1)
+}
+function bookMenu(){
+ stack=[];view='reader';show('电子书',[entry('继续阅读',()=>resumeReading(false),mem.book?'›':'—'),entry('文件夹',()=>listMedia(books,true,'书籍文件夹'),'›'),entry('我的书架',()=>listMedia(books.filter(b=>mem.shelf.includes(b.path)),true,'我的书架',true),()=>String(mem.shelf.length)),entry('阅读设置',bookSettings,'›')],mem.book?0:1)
+}
+function resumeReading(fallback=true){
+ let b=books.find(b=>b.path===mem.book);
+ if(b&&book===b){view='reader';stack=[];paint()}
+ else if(b)openBook(b);else if(fallback)bookMenu();else tell('请先从文件夹选一本书')
+}
+function bookSettings(){
+ const repage=()=>{if(book)reflow()};
+ show('阅读设置',[opt('阅读字号','bookSize',['小','标准','大'],repage),opt('行距','space',['紧凑','标准','宽松'],repage),entry('阅读模式',()=>{pref.full=!pref.full;repage();save()},()=>pref.full?'全屏':'普通')])
+}
+function readOptions(){
+ show('阅读选项',[
+ entry('跳到指定页',()=>{jump=page+1;view='jump'},()=>String(page+1)+'  ›'),
+ entry('切换阅读模式',fullScreen,()=>pref.full?'全屏':'普通'),
+ entry('我的书架',()=>{let i=mem.shelf.indexOf(book.path);if(i<0)mem.shelf.push(book.path);else mem.shelf.splice(i,1);save()},()=>mem.shelf.includes(book.path)?'已加入':'加入'),
+ entry('阅读设置',bookSettings,'›')])
+}
+function toolsMenu(){
+ show('工具箱',[entry('蓝牙',()=>show('蓝牙 · 硬件待接入',[entry('音频发射器',null,'待选型'),entry('手机校时',null,'需配套程序')]),'›'),entry('万年历',()=>{month=clockDate();month.setDate(1);view='calendar'},'›'),entry('设置',settings,'›')])
+}
+let month,edit;
+function clockDate(){return new Date(Date.now()+manual)}
+function settings(){
+ show('设置',[entry('显示设置',display,'›'),entry('电源管理',powerMenu,'›'),entry('日期与时间',dateMenu,'›'),
+ entry('设备信息',()=>show('设备信息',[entry('电量（模拟）',null,'86%'),entry('U 盘容量',null,'待实机读取'),entry('固件版本',null,'原型 0.1')]),'›'),
+ entry('恢复默认设置',()=>show('重置设置，保留进度和收藏？',[entry('取消',back),entry('确认恢复',()=>{pref={...defaults};timer=atEnd=manual=0;audio.volume=pref.vol/100;if(book)reflow();save();back();tell('设置已恢复')})]),'›')])
+}
+function display(){
+ show('显示设置',[opt('背光模拟','brightness',['低','中','高']),opt('自动息屏','sleep',['15 秒','30 秒','1 分钟','5 分钟','永不']),opt('休眠时钟','clock',['5 秒','10 秒','常亮']),toggle('充电时钟常亮（预设）','charge'),opt('菜单字号','font',['小','标准','大']),opt('电量显示','battery',['百分比','图标','两者'])])
+}
+function powerMenu(){
+ show('电源管理',[entry('定时关机',()=>show('定时关机',[0,15,30,60,90].map(v=>entry(v?v+' 分钟':'取消计时',()=>setTimer(v))).concat(entry('自定义时长',()=>editNumber('关机倒计时 / 分钟',30,1,720,setTimer)))),()=>timer?Math.ceil((timer-Date.now())/60000)+' 分钟':'关闭'),
+ entry('播完关机',()=>{atEnd=(atEnd+1)%3;if(atEnd)timer=0},()=>['关闭','这首歌','当前列表'][atEnd]),
+ opt('闲置关机','idle',['5 分钟','10 分钟','30 分钟','永不']),opt('低电量提醒（预设）','low',['5%','10%','15%','20%']),toggle('开机恢复上次界面','resume')])
+}
+function setTimer(v){timer=v?Date.now()+v*60000:0;atEnd=0;back();tell(v?v+' 分钟后关机':'已取消计时')}
+function editNumber(label,v,min,max,fn){edit={label,v,min,max,fn};view='number'}
+function dateMenu(){
+ show('日期与时间',[
+ ...['年','月','日','时','分'].map((t,i)=>entry('设置'+t,()=>{
+ const d=clockDate(),max=[2099,12,new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),23,59][i];
+ editNumber('设置'+t,dateParts()[i],[2000,1,1,0,0][i],max,v=>{
+ let a=dateParts();a[i]=v;a[2]=Math.min(a[2],new Date(a[0],a[1],0).getDate());manual=new Date(a[0],a[1]-1,a[2],a[3],a[4]).getTime()-Date.now()
+ })},()=>String(dateParts()[i]))),
+ entry('同步本机时间',()=>{manual=0;tell('已使用电脑或手机系统时间')},'›')])
+}
+function dateParts(){let d=clockDate();return [d.getFullYear(),d.getMonth()+1,d.getDate(),d.getHours(),d.getMinutes()]}
+
+
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function print(s,x,y,size=20,c=FG,align='left',width=450,bold=400,family=font){
+ ctx.fillStyle=c;ctx.textAlign=align;ctx.textBaseline='middle';ctx.font=bold+' '+size+'px '+family;
+ s=String(s);if(ctx.measureText(s).width>width){let a=Array.from(s);while(a.length&&ctx.measureText(a.join('')+'…').width>width)a.pop();s=a.join('')+'…'}
+ ctx.fillText(s,x,y)
+}
+function bar(k,x=24,y=268,w=432,fg=MINT,bg=DIM){rect(x,y,w,4,bg);rect(x,y,cap(k||0,0,1)*w,4,fg)}
+function status(title='',brown=false){
+ let d=clockDate(),ink=brown?INK:FG,accent=brown?INK:MINT;
+ print(up(d.getHours())+':'+up(d.getMinutes()),21,24,20,ink,'left',70,600,mono);
+ if(nowPlaying)print('♪',94,23,19,accent);
+ if(title)print(title,240,23,17,ink,'center',240,600);
+ else print('VOL '+up(pref.vol),355,24,15,MUT,'right',80,500,mono);
+ if(pref.battery!==1)print('86%',pref.battery===0?458:418,24,18,ink,'right',65,600,mono);
+ if(pref.battery!==0){rect(426,17,27,14,ink);rect(428,19,23,10,brown?PAPER:BG);rect(430,21,17,6,accent);rect(454,21,2,6,ink)}
+ rect(21,45,435,1,brown?'#b4a583':DIM)
+}
+function info(){let s=name(song.path).replace(/^\d+[\s._-]+/,'')||name(song.path),i=s.indexOf(' - ');return i>0?[s.slice(i+3),s.slice(0,i)]:[s,'']}
+function trackLine(y){
+ print(time(pos),24,y,17,FG,'left',68,500,mono);print(time(dur),456,y,17,MUT,'right',68,500,mono);bar(pos/dur,92,y-2,296)
+}
+function screenHome(){
+ status();
+ let y=song?125:166;
+ ['音乐','电子书','工具箱'].forEach((s,i)=>{
+ let x=[82,235,394][i];if(home===i){rect(x-57,y+31,114,3,MINT);rect(x-57,y+31,6,3,BG);rect(x-47,y+31,4,3,BG)}
+ print(s,x,y,29,home===i?MINT:FG,'center',130,home===i?700:500);
+ });
+ if(song){
+ let [s,a]=info();rect(24,199,432,1,DIM);print(nowPlaying?'♪':'Ⅱ',25,236,20,MINT,'left',30,700);
+ print(s+(a?'  /  '+a:''),57,236,21,FG,'left',391,500);trackLine(278)
+ }
+}
+function screenPlay(){
+ status(lib==='demo'?'演示 · 静音':(nowPlaying?'播放中':'已暂停'));
+ let [s,a]=info();print(s,240,101,31,FG,'center',392,700);print(mem.favs.includes(song.path)?'♥':'♡',445,99,25,MINT,'center');
+ print(a||dir(song.path).split('/').pop()||'根目录',240,148,19,MUT,'center',430);
+ let w=words.findLast(v=>v[0]<=pos);
+ if(pref.lyrics&&w&&song.file)print(w[1],240,201,21,MINT,'center',440);
+ trackLine(250);print(modes[pref.mode],25,292,16,MUT);print(nowPlaying?'播放中':'已暂停',240,292,16,MINT,'center');print((queue.indexOf(song)+1)+' / '+queue.length,455,292,17,MUT,'right',120,400,mono)
+}
+function screenMenu(){
+ let {title,items,i}=menu;status(title);
+ let start=cap(i-3,0,Math.max(0,items.length-5));
+ for(let n=start;n<Math.min(start+5,items.length);n++){
+ let row=items[n],val=typeof row.value==='function'?row.value():row.value,y=76+(n-start)*46,c=i===n?MINT:FG;
+ if(n===i){rect(21,y-20,438,40,'#133027');rect(21,y-20,4,40,MINT)}
+ const space=val?Math.min(201,Array.from(val).length*19+28):0;
+ print(row.label,37,y,[18,21,24][pref.font],c,'left',404-space,n===i?600:400);
+ if(val)print(val,446,y,17,n===i?MINT:MUT,'right',space)
+ }
+ rect(23,286,434,1,DIM);
+ print('返回',24,303,15,MUT);print(up(i+1)+' / '+up(items.length),455,303,16,MUT,'right',118,500,mono)
+}
+function screenReader(){
+ rect(0,0,480,320,PAPER);
+ let size=[18,21,25][pref.bookSize],line=size+[5,9,13][pref.space];
+ if(layout.restoring){print('正在定位上次阅读位置…',240,160,20,INK,'center');return}
+ if(!pref.full){status(name(book.path),true);rect(21,282,438,1,'#b4a583');
+ print(layout.done?Math.round((page+1)/starts.length*100)+'%':'分页中',22,301,16,INK,'left',85,600,mono);
+ print((page+1)+' / '+(layout.done?starts.length:'…'),458,301,16,INK,'right',150,500,mono)}
+ currentLines().forEach((s,i)=>print(s,21,(pref.full?10:50)+(i+.5)*line,size,INK,'left',440))
+}
+function screenCalendar(){
+ let m=month.getMonth(),yr=month.getFullYear(),d=clockDate();
+ status(yr+' 年 '+(m+1)+' 月');print([d.getHours(),d.getMinutes(),d.getSeconds()].map(up).join(':'),240,74,28,MINT,'center',312,600,mono);
+ [...'一二三四五六日'].forEach((s,i)=>print(s,54+62*i,111,17,MUT,'center'));
+ let offset=(month.getDay()+6)%7;
+ for(let i=1;i<=new Date(yr,m+1,0).getDate();i++){let n=i+offset-1,x=54+(n%7)*62,y=144+Math.floor(n/7)*30,is=i===d.getDate()&&m===d.getMonth()&&yr===d.getFullYear();if(is)rect(x-19,y-13,38,26,MINT);print(i,x,y,18,is?BG:FG,'center',45,600,mono)}
+}
+const tips={home:'左右选择　·　橙键进入　·　长按返回回主页',menu:'左右选择　·　橙键确认或切换　·　长按返回回主页',reader:'左右翻页　·　橙键打开跳页菜单　·　长按橙键切换全屏',play:'左右切歌　·　长按快退 / 快进　·　长按橙键收藏',calendar:'左右切换月份　·　橙键回到今天　·　返回工具箱',jump:'左右调整页码　·　长按加速　·　橙键跳转',number:'左右调整　·　橙键保存　·　返回取消'};
+function paint(){
+ rect(0,0,480,320,power==='on'?BG:'#030504');
+ canvas.style.filter='brightness('+[.55,.78,1][pref.brightness]+')';
+ let tip=tips[view];
+ if(power!=='on'){
+ tip=power==='off'?'长按顶部电源键开机':'单击电源看时间　·　双击唤醒　·　长按关机';
+ if(power==='clock'){let d=clockDate();print(up(d.getHours())+':'+up(d.getMinutes()),240,127,78,FG,'center',450,500,mono);print((d.getMonth()+1)+' 月 '+d.getDate()+' 日　星期'+'日一二三四五六'[d.getDay()],240,196,21,MUT,'center');print('86%',240,245,17,MUT,'center')}
+ }else{
+ if(view==='home')screenHome();
+ if(view==='play')screenPlay();
+ if(view==='menu')screenMenu();
+ if(view==='reader')screenReader();
+ if(view==='calendar')screenCalendar();
+ if(view==='jump'){
+  status('跳到指定页');print('第 '+jump+' 页',240,132,43,MINT,'center',425,600);
+  bar(jump/starts.length,55,195,370);
+  print((layout.done?'共 ':'已排到第 ')+starts.length+' 页'+(layout.done?'':' · 分页中'),240,238,19,MUT,'center')
+ }
+ if(view==='number'){status(edit.label);print(edit.v,240,134,48,MINT,'center',420,600,mono);bar((edit.v-edit.min)/(edit.max-edit.min),55,198,370);print('按确认保存',240,248,19,MUT,'center')}
+ if(noticeEnd>Date.now()){rect(52,255,376,47,'#20523f');print(notice,240,279,18,'#fff','center',360,600)}
+ }
+ if(!storeOK)tip='浏览器未允许保存记录，本次进度仅临时有效';
+ if($('tips').textContent!==tip)$('tips').textContent=tip;
+ canvas.setAttribute('aria-label',power==='on'?(view==='menu'?menu.title+' '+menu.items[menu.i].label:view==='home'?'主页 '+['音乐','电子书','工具箱'][home]:tip):tip)
+}
+let lastAction=Date.now(),pTimer=0,press=null,holdTimer,interval,held=false,lastPaint=0,lastTick=Date.now(),lastSaved=0;
+function shutdown(){pause();power='off';timer=atEnd=0;clearTimeout(pTimer);pTimer=0;paint()}
+function powerPress(long){
+ if(long){clearTimeout(pTimer);pTimer=0;if(power==='off'){power='on';if(!pref.resume)goHome()}else shutdown();return}
+ if(power==='off')return;
+ if(power==='on'){power='sleep';return}
+ if(pTimer){clearTimeout(pTimer);pTimer=0;power='on';return}
+ pTimer=setTimeout(()=>{pTimer=0;if(power==='clock')power='sleep';else if(power==='sleep'){power='clock';clockEnd=Date.now()+[5000,10000,Infinity][pref.clock]}paint()},320)
+}
+function action(k,long=false,ms=0){
+ lastAction=Date.now();noticeEnd=0;
+ if(k==='power'){powerPress(long);return paint()}
+ if(power==='off')return;
+ if(k==='minus'||k==='plus'){pref.vol=cap(pref.vol+(k==='plus'?5:-5),0,100);audio.volume=pref.vol/100;save();return tell('音量  '+pref.vol,900)}
+ if(power!=='on')return;
+ if(k==='back'){if(long)goHome();else back();return}
+ const step=k==='prev'?-1:k==='next'?1:0;
+ if(view==='home'){
+ if(step)home=(home+3+step)%3;
+ else if(home===0)song?player():musicMenu();else if(home===1)resumeReading();else toolsMenu()
+ }else if(view==='menu'){
+ if(step)menu.i=(menu.i+step+menu.items.length)%menu.items.length;
+ else {const row=menu.items[menu.i];if(row.fn)row.fn();else tell('此项仅显示信息')}
+ }else if(view==='play'){
+ if(step){if(long){seek(pos+step*(ms<3000?.5:ms<6000?1.5:3));save()}else skip(step)}
+ else if(long)favorite();else if(nowPlaying)pause();else playSong()
+ }else if(view==='reader'){
+ if(layout.restoring)return;
+ if(step)turnPage(page+step);else if(long)fullScreen();else readOptions()
+ }else if(view==='jump'){
+ if(step)jump=cap(jump+step*(!long?1:ms<1800?10:ms<4000?100:1000),1,starts.length);
+ else{turnPage(jump-1);view='reader';stack=[];save()}
+ }else if(view==='number'){
+ if(step)edit.v=cap(edit.v+step*(long?5:1),edit.min,edit.max);
+ else{view='menu';edit.fn(edit.v)}
+ }else if(view==='calendar'){
+ if(step)month.setMonth(month.getMonth()+step);else{month=clockDate();month.setDate(1)}
+ }
+ paint()
+}
+function begin(k){
+ if(press||$('guide').open)return;
+ lastAction=Date.now();press=k;held=false;stamp=lastAction;
+ document.querySelector('[data-key="'+k+'"]').classList.add('down');
+ holdTimer=setTimeout(()=>{
+ held=true;action(k,true,Date.now()-stamp);
+ if(['prev','next','minus','plus'].includes(k))interval=setInterval(()=>action(k,true,Date.now()-stamp),view==='play'?100:175)
+ },k==='power'?900:510)
+}
+function finish(cancel=false){
+ if(!press)return;const k=press;press=null;clearTimeout(holdTimer);clearInterval(interval);
+ document.querySelector('[data-key="'+k+'"]').classList.remove('down');
+ if(!held&&!cancel)action(k)
+}
+for(let btn of document.querySelectorAll('[data-key]')){
+ btn.onpointerdown=e=>{if(e.button||press)return;e.preventDefault();btn.setPointerCapture(e.pointerId);begin(btn.dataset.key)};
+ btn.onpointerup=()=>{if(press===btn.dataset.key)finish()};btn.onpointercancel=()=>finish(true);
+ btn.oncontextmenu=e=>e.preventDefault();btn.onclick=e=>{if(e.detail===0)action(btn.dataset.key)}
+}
+const keys={ArrowLeft:'prev',ArrowRight:'next',ArrowUp:'plus',ArrowDown:'minus',Enter:'ok',' ':'ok',Escape:'back',Backspace:'back',p:'power',P:'power'};
+window.onkeydown=e=>{if(!keys[e.key]||$('guide').open||e.metaKey||e.ctrlKey||e.altKey)return;e.preventDefault();if(!e.repeat)begin(keys[e.key])};
+window.onkeyup=e=>{if(keys[e.key]===press)finish()};
+window.onblur=()=>finish(true);window.onpagehide=save;
+$('help').onclick=()=>$('guide').showModal();$('close').onclick=()=>$('guide').close();
+$('import').onclick=()=>$('files').click();$('files').onchange=()=>{importFiles($('files').files);$('files').value=''};
+$('demo').onclick=demo;
+function tick(){
+ let t=Date.now(),elapsed=(t-lastTick)/1000;lastTick=t;
+ if(nowPlaying&&song){if(song.file){if(audio.readyState)pos=audio.currentTime}else{pos+=elapsed;if(pos>=dur)skip(1,true)}if(t-lastSaved>3000){save();lastSaved=t}}
+ if(timer&&t>=timer)shutdown();
+ if(power==='clock'&&t>=clockEnd)power='sleep';
+ if(power==='on'&&t-lastAction>[15,30,60,300,Infinity][pref.sleep]*1000)power='sleep';
+ if(power!=='off'&&!nowPlaying&&view!=='reader'&&t-lastAction>[5,10,30,Infinity][pref.idle]*60000)shutdown();
+ if(t-lastPaint>220){paint();lastPaint=t}
+}
+audio.volume=pref.vol/100;demo();setInterval(tick,120);
+
+
+</script></html>

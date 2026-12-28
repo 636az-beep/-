@@ -1,0 +1,16 @@
+# 本地会话与开发环境
+.codex-attachments/
+.codex/
+.env
+.env.*
+.vscode/
+node_modules/
+Thumbs.db
+.DS_Store
+
+# 本机试读和试听用的文件
+*.mp3
+*.wav
+*.lrc
+*.txt
+*.epub
