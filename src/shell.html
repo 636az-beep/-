@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾页 P·01 — 随身听读机</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;color:#242623;--mint:#79f6be;--warm:#ff7237}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background-color:#e8e6df;background-image:radial-gradient(#8c877d44 .85px, transparent 1px),radial-gradient(ellipse at 47% 35%,#f8f6ee,transparent 73%);background-size:17px 17px,100% 100%}
+button{cursor:pointer;font:inherit;color:inherit;border:0;background:none;padding:0;touch-action:manipulation}button:focus-visible{outline:3px solid #c96a34;outline-offset:4px}
+header{display:flex;align-items:center;gap:12px;padding:16px clamp(14px,4vw,60px);border-bottom:1px solid #302c2328;background:#eeeae1dc}
+header b{font-size:21px;letter-spacing:.06em}header span{font-size:13px;border-left:1px solid #aaa69d;padding-left:15px;color:#565650}
+.logo{width:32px;height:23px;background:linear-gradient(90deg,#222 25%,transparent 25% 36%,#222 36% 61%,transparent 61% 72%,#ef632b 72%);transform:skew(-21deg);margin:0 3px}
+.actions{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:13px}
+#import{background:#262927;color:white;border-radius:6px;padding:10px 16px;font-weight:bold;box-shadow:0 2px 0 #0001}
+main{flex:1;display:grid;place-items:center;padding:32px 12px 25px}
+.wrap{width:min(94vw,590px,calc(100dvh - 181px));min-width:min(94vw,380px);container-type:inline-size}
+.device{user-select:none;-webkit-user-select:none;position:relative;border-radius:5cqw;background:linear-gradient(120deg,#494d4c 4%,#343a38 44%,#282b29 88%);border:1px solid #191c1a;padding:0 6cqw 3.8cqw;box-shadow:inset 0 2px 1px #ffffff4d,inset 2px 0 2px #ffffff2a,inset -2px -3px 4px #090a09,0 1cqw #141715,0 1.25cqw #090a09,0 2.3cqw 2cqw -1cqw #262514ad,1cqw 4cqw 5cqw -1.6cqw #30291e72}
+.top{display:flex;align-items:flex-end;height:6cqw;margin:0 9cqw -1cqw;gap:2cqw}
+.top button{background:linear-gradient(#545752,#353835 24%,#1b1b19 90%);width:13cqw;border-radius:1.7cqw 1.7cqw 0 0;color:white;height:6cqw;box-shadow:0 -1px #161712,inset 1px 1px 1px #ffffff60;font:bold 3.6cqw monospace;padding-bottom:.7cqw}
+.top button:last-child{margin-left:auto;color:#ff9154}
+.top button.down{transform:translateY(.7cqw)}
+.screw{width:2.4cqw;height:2.4cqw;position:absolute;background:linear-gradient(125deg,#191b1b,#606460 44%,#282b29);border-radius:50%;border:.24cqw solid #161615;box-shadow:0 1px #ffffff38;left:2.45cqw;top:2.6cqw;transform:rotate(35deg)}
+.screw:before{content:"";position:absolute;top:43%;left:10%;right:10%;height:16%;background:#141612}
+.screw.r{right:2.45cqw;left:auto;transform:rotate(-59deg)}.screw.b{bottom:2.75cqw;top:auto;transform:rotate(-36deg)}.screw.b.r{transform:rotate(27deg)}
+.face{display:flex;align-items:center;gap:1.5cqw;height:8cqw;padding:0 1.1cqw;color:#eeeae0}
+.face b{font-size:3.2cqw;letter-spacing:.14em}.face i{width:5.5cqw;height:3cqw;background:repeating-linear-gradient(115deg,#ef7238 0 1cqw,transparent 1cqw 1.6cqw)}
+.face span{color:#c7c8bf;font:600 2.1cqw monospace;letter-spacing:.12em}.face small{margin-left:auto;color:#cccec7;font:2cqw monospace;letter-spacing:.08em}
+.case{border-radius:2.1cqw;background:#0d100f;padding:2.9cqw;box-shadow:inset 0 .55cqw 1cqw #000,0 .28cqw .2cqw #ffffff4d,0 -.24cqw .2cqw #080908;border:.19cqw solid #121413}
+#screen{display:block;width:100%;aspect-ratio:3/2;background:#050807;outline:none;transition:filter .15s}
+.keys{display:flex;justify-content:space-between;gap:2cqw;margin:4.2cqw 1.1cqw 0}
+.keys button{flex:1;position:relative;background:linear-gradient(#494c48,#333633);color:#ecebe5;height:11cqw;border-radius:1.9cqw;box-shadow:inset .18cqw .23cqw .25cqw #fff3,0 .9cqw .2cqw #101210,0 .4cqw 0 .7cqw #181918,0 .82cqw 0 .65cqw #ffffff1a;font:bold 4.3cqw Arial;display:grid;place-items:center}
+.keys button:nth-child(3){background:linear-gradient(#ff8959,#f56828);color:#221e1c}
+.keys .down{transform:translateY(.55cqw);box-shadow:inset 0 .28cqw .7cqw #0003,0 .35cqw .1cqw #101210,0 0 0 .65cqw #181918}
+.keys svg{width:6cqw;height:6cqw;fill:currentColor}
+.legend{display:flex;font:500 2.35cqw "Microsoft YaHei",sans-serif;letter-spacing:.08em;color:#e0ded2;margin:2.5cqw 1.1cqw 0;gap:2cqw}.legend span{flex:1;text-align:center}
+#tips{margin:5.8cqw 0 0;text-align:center;font-size:clamp(12px,2.65cqw,16px);line-height:1.8;color:#47493f}
+footer{display:flex;align-items:center;justify-content:space-between;padding:14px 4vw 18px;color:#5d5d53;font-size:12px;gap:12px}
+#source{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#source:before{content:"";display:inline-block;width:7px;height:7px;background:#d76529;border-radius:50%;margin:0 8px 1px 0}
+footer button{text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+dialog{background:#faf9f4;border:1px solid #c4c2b8;border-radius:15px;max-width:min(500px,94vw);padding:24px;color:#272924;line-height:1.75;font-size:14px}
+dialog::backdrop{background:#10171188}dialog h2{margin:0 0 8px;font-size:21px}dialog p{margin:9px 0}dialog button{background:#272b27;color:white;padding:7px 22px;border-radius:5px;float:right}dialog hr{border:0;border-top:1px solid #ddd}
+@media(max-width:560px){header span{display:none}.actions{gap:12px}header{gap:7px}header b{font-size:18px}#import{padding:9px 11px}footer{font-size:11px;flex-wrap:wrap}}
+</style>
+<header><i class="logo"></i><b>拾页</b><span>随身听读机　/　交互原型</span><div class="actions"><button id="help">操作说明</button><button id="import">＋ 载入文件夹</button></div></header>
+<main><div class="wrap">
+<div class="top"><button data-key="minus" aria-label="音量减">−</button><button data-key="plus" aria-label="音量加">+</button><button data-key="power" aria-label="电源">⏻</button></div>
+<section class="device">
+<i class="screw"></i><i class="screw r"></i><i class="screw b"></i><i class="screw b r"></i>
+<div class="face"><i></i><b>拾页</b><span>P–01</span><small>STEREO　/　TXT</small></div>
+<div class="case"><canvas id="screen" width="960" height="640" role="img" aria-label="播放器屏幕"></canvas></div>
+<div class="keys">
+<button data-key="back" aria-label="返回"><svg viewBox="0 0 32 32"><path d="M4 13L14 4V11H21A9 9 0 0 1 21 29H12V25H21A5 5 0 0 0 21 15H14V22Z"/></svg></button>
+<button data-key="prev" aria-label="上一项"><svg viewBox="0 0 32 32"><path d="M5 7H9V25H5ZM9 16L26 6V26Z"/></svg></button>
+<button data-key="ok" aria-label="确认"><svg viewBox="0 0 32 32"><path d="M2 5L16 16L2 27ZM18 7H22V25H18ZM25 7H29V25H25Z"/></svg></button>
+<button data-key="next" aria-label="下一项"><svg viewBox="0 0 32 32"><path d="M27 7H23V25H27ZM23 16L6 6V26Z"/></svg></button>
+</div><div class="legend"><span>返回</span><span>上一项</span><span>确认</span><span>下一项</span></div>
+</section><div id="tips"></div></div></main>
+<footer><span id="source"></span><button id="demo">切回演示库</button></footer>
+<dialog id="guide"><h2>七个按键，一边听一边读</h2>
+<p>点击机身按钮，或按键盘 ← → 选择，Enter 确认，Esc 返回。长按返回直达主页。屏幕按非触摸屏设计。</p>
+<p><b>音乐</b>　确认播放或暂停，长按确认收藏，长按方向键快进或快退。返回可选文件夹、收藏和播放模式。</p>
+<p><b>阅读</b>　方向键翻页，按确认选「跳到指定页」，左右调页码，长按加速，再按确认跳转。长按确认切换全屏。长按返回后音乐仍可继续播放。</p>
+<p><b>电源</b>　短按息屏，息屏后单击看时间、双击唤醒，长按模拟关机或开机。键盘 P 为电源，↑ ↓ 调音量。</p><hr>
+<p>演示曲目仅模拟计时，无声音。载入自己的文件夹可播放 MP3、WAV，读取同名 LRC 和 TXT。文件留在本机，重开需重新选同一文件夹。进度和偏好保存在当前浏览器。</p>
+<p>电量、背光和电源行为为演示。蓝牙、RTC、充电及耳机检测等需实机接入。</p><button id="close">知道了</button></dialog>
+<input type="file" id="files" webkitdirectory multiple hidden><audio id="audio" preload="metadata"></audio>
+<script>
+/*APP*/
+</script></html>
